@@ -35,7 +35,27 @@ Every catalog row now has a **Credit** column, and [ATTRIBUTION.md](./ATTRIBUTIO
 
 `scripts/build-screenshots.mjs` renders each HTML template at 640 px wide with Playwright and writes `static/screenshots/*.jpg` (git-ignored, regenerated on every `npm start` and `npm run build`). A template that fails to render is listed in the log and shown without a thumbnail; it never fails the build. Images hosted by third parties may be missing from a screenshot if they are gone or slow. CI installs Chromium through the `install-command` input of both workflows. Locally, run `npx playwright install chromium` once; without it the script prints a notice, skips the thumbnails, and the build still succeeds.
 
+#### Built with our generator
 
+The site has a second page, **Built with our generator**, next to the catalog. The catalog holds collected third-party templates; this page shows emails rendered by our own code (`generate-template`, driven from [`_playing_with_lit`](https://github.com/LLazyEmail/_playing_with_lit)).
+
+- `scripts/build-generator-gallery.mjs` runs on every `npm start` / `npm run build`. It reads `manifest.json` and the HTML files from the **`gallery-data`** branch of `_playing_with_lit` (published by that repo's "Publish gallery data" workflow) and writes `docs/built-with-our-generator.md` and `static/generated/*.html`. Both are git-ignored.
+- No token is needed: the repository is public and the files come from `raw.githubusercontent.com`.
+- If the branch does not exist yet or the network is down, the page says "not published yet" and the build still succeeds.
+- Offline test: `GALLERY_DATA_DIR=/path/to/folder npm run generator-gallery` reads from a local folder with the same layout. `GALLERY_DATA_URL` points the script at another branch or fork.
+- The site only rebuilds on a push to this repository, so new renders show up on the next deploy.
+
+
+
+#### Built with our generator
+
+The site has a second page, **Built with our generator**, next to the catalog. The catalog holds collected third-party templates; this page shows emails rendered by our own code (`generate-template`, driven from [`_playing_with_lit`](https://github.com/LLazyEmail/_playing_with_lit)).
+
+- `scripts/build-generator-gallery.mjs` runs on every `npm start` / `npm run build`. It reads `manifest.json` and the HTML files from the **`gallery-data`** branch of `_playing_with_lit` (published by that repo's "Publish gallery data" workflow) and writes `docs/built-with-our-generator.md` and `static/generated/*.html`. Both are git-ignored.
+- No token is needed: the repository is public and the files come from `raw.githubusercontent.com`.
+- If the branch does not exist yet or the network is down, the page says "not published yet" and the build still succeeds.
+- Offline test: `GALLERY_DATA_DIR=/path/to/folder npm run generator-gallery` reads from a local folder with the same layout. `GALLERY_DATA_URL` points the script at another branch or fork.
+- The site only rebuilds on a push to this repository, so new renders show up on the next deploy.
 
 https://us13.campaign-archive.com/?u=65bd5a1857b73643aad556093&id=d2e761bc33
 

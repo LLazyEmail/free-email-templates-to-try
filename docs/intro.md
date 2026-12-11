@@ -6,7 +6,7 @@ title: Introduction
 
 # Free email templates to try
 
-A collection of free HTML email templates, grouped by category in the [catalog](./catalog/food-and-recipes.md). Open any HTML template right in the browser, download the zip archives, or jump to the source file on GitHub. Each row shows the file size, and HTML templates over 102 KB are flagged because Gmail clips larger messages.
+A collection of free HTML email templates, grouped by category in the [catalog](./catalog/food-and-recipes.md). Open any HTML template right in the browser, download the zip archives, or jump to the source file on GitHub. Emails rendered by our own template generator are on the [Built with our generator](./built-with-our-generator.md) page. Each row shows the file size, and HTML templates over 102 KB are flagged because Gmail clips larger messages.
 
 :::note
 
