@@ -5,6 +5,7 @@
   "description": "Docusaurus catalog for free-email-templates-to-try",
   "scripts": {
     "catalog": "node scripts/build-catalog.mjs",
+    "attribution": "node scripts/build-attribution.mjs",
     "prestart": "npm run catalog",
     "prebuild": "npm run catalog",
     "start": "docusaurus start",
