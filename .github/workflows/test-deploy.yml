@@ -14,4 +14,6 @@ jobs:
     with:
       working-directory: .
       cache-dependency-path: package-lock.json
+      # Chromium for scripts/build-screenshots.mjs (catalog thumbnails)
+      install-command: npm ci && npx playwright install --with-deps chromium
       node-version: '24'

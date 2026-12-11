@@ -6,11 +6,11 @@ title: Introduction
 
 # Free email templates to try
 
-A collection of free HTML email templates, grouped by category in the [catalog](./catalog/food-and-recipes.md). Open any HTML template right in the browser, download the zip archives, or jump to the source file on GitHub.
+A collection of free HTML email templates, grouped by category in the [catalog](./catalog/food-and-recipes.md). Open any HTML template right in the browser, download the zip archives, or jump to the source file on GitHub. Emails rendered by our own template generator are on the [Built with our generator](./built-with-our-generator.md) page. Each row shows the file size, and HTML templates over 102 KB are flagged because Gmail clips larger messages.
 
 :::note
 
-We didn't create or own these templates. All credit goes to the developers and companies who made them and shared them for free. Some may be outdated or not render perfectly in every email client.
+We didn't create or own these templates. All credit goes to the developers and companies who made them and shared them for free. Some may be outdated or not render perfectly in every email client. Each catalog row shows a credit where the repository records one, and the full list is in [ATTRIBUTION.md](https://github.com/LLazyEmail/free-email-templates-to-try/blob/main/ATTRIBUTION.md).
 
 :::
 

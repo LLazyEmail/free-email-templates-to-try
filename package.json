@@ -5,8 +5,11 @@
   "description": "Docusaurus catalog for free-email-templates-to-try",
   "scripts": {
     "catalog": "node scripts/build-catalog.mjs",
-    "prestart": "npm run catalog",
-    "prebuild": "npm run catalog",
+    "screenshots": "node scripts/build-screenshots.mjs",
+    "attribution": "node scripts/build-attribution.mjs",
+    "generator-gallery": "node scripts/build-generator-gallery.mjs",
+    "prestart": "npm run screenshots && npm run catalog && npm run generator-gallery",
+    "prebuild": "npm run screenshots && npm run catalog && npm run generator-gallery",
     "start": "docusaurus start",
     "build": "docusaurus build",
     "serve": "docusaurus serve",
@@ -24,5 +27,8 @@
   },
   "engines": {
     "node": ">=20"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.0"
   }
 }

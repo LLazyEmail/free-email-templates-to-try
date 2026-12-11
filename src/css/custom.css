@@ -13,3 +13,13 @@
   border: 1px solid var(--ifm-color-emphasis-300);
   border-radius: 6px;
 }
+
+/* Catalog thumbnails (generated screenshots) */
+table img[src*="screenshots"],
+table img[alt="Preview"] {
+  display: block;
+  width: 120px;
+  max-width: none;
+  height: auto;
+  border: 1px solid var(--ifm-table-border-color);
+}
