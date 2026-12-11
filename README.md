@@ -26,6 +26,10 @@ Build locally: `npm ci && npm run build`.
 
 - unlayer.com
 
+#### Credits for each template
+
+Every catalog row now has a **Credit** column, and [ATTRIBUTION.md](./ATTRIBUTION.md) lists the sources in full. Credits come from what the repository itself records (CodePen README and licence files, notes inside zips, HTML comments); templates with no recorded source are marked `unknown`, and nothing is guessed. Licences have **not** been audited. To add or correct a source, edit `scripts/sources.json` and run `npm run attribution`.
+
 
 
 https://us13.campaign-archive.com/?u=65bd5a1857b73643aad556093&id=d2e761bc33

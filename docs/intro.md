@@ -10,7 +10,7 @@ A collection of free HTML email templates, grouped by category in the [catalog](
 
 :::note
 
-We didn't create or own these templates. All credit goes to the developers and companies who made them and shared them for free. Some may be outdated or not render perfectly in every email client.
+We didn't create or own these templates. All credit goes to the developers and companies who made them and shared them for free. Some may be outdated or not render perfectly in every email client. Each catalog row shows a credit where the repository records one, and the full list is in [ATTRIBUTION.md](https://github.com/LLazyEmail/free-email-templates-to-try/blob/main/ATTRIBUTION.md).
 
 :::
 
