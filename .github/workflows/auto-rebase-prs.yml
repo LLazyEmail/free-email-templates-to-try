@@ -1,0 +1,42 @@
+# Keep open PRs current. Behind PRs get GitHub's update-branch (a merge, no
+# force-push); conflicting PRs get a label and one comment per head SHA.
+# Manual dispatch can target PRs and opt in to a real rebase (owner approval).
+# Optional AUTO_REBASE_TOKEN secret lets updated branches re-trigger CI.
+name: Auto-rebase open PRs
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      pr-numbers:
+        description: Comma-separated PR numbers; empty selects all open PRs
+        type: string
+        default: ''
+      rebase-conflicts:
+        description: Allow git rebase and force-push with lease for conflicts
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  rebase:
+    # Short alias of reusable-auto-rebase-prs.yml (moved from documentation-actions).
+    uses: LLazyEmail/pr-rebase/.github/workflows/reusable-auto-rebase.yml@d21107a8e832694916967900df1aedb041fa0e50 # v1.0.0
+    with:
+      pr-numbers: ${{ inputs.pr-numbers || '' }}
+      rebase-conflicts: ${{ inputs.rebase-conflicts || false }}
+      report-conflicts: true
+      # Renovate/Dependabot rebase themselves and regenerate package-lock.json.
+      delegate-bot-rebase: true
+      conflict-label: has-conflicts
+      fail-on-skipped-conflicts: true
+      report-failing-checks: true
+      failing-checks-label: checks-failing
+      comment-on-update: ${{ github.event_name != 'push' }}
+    secrets: inherit
