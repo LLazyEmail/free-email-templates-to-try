@@ -1,0 +1,26 @@
+name: Validate gallery
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: gallery-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    uses: LLazyEmail/documentation-actions/.github/workflows/reusable-npm-script-check.yml@v2
+    with:
+      working-directory: .
+      node-version: '24'
+      install-command: ''
+      package-manager-cache: ''
+      fetch-depth: 1
+      run-command: node --test scripts/gallery.test.mjs && node scripts/validate-gallery.mjs
+      job-name: Gallery validation
